@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy New Year 2027, Anchal</title>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+body{background:#ffe3ec;color:#35214a;font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:hidden;transition:background 1.2s}
+h1,h2,.f{font-family:Gaegu,cursive;line-height:1.2}
+main,header{max-width:560px;margin:auto;padding:0 14px;text-align:center}
+header{min-height:94vh;display:flex;flex-direction:column;justify-content:center;gap:18px}
+h1{font-size:clamp(3rem,14vw,5.4rem);color:#d6336c;text-shadow:3px 3px #fff}
+h2{font-size:2.3rem;margin-top:14vh}
+svg{display:block;width:100%;height:auto}
+.post{background:#fff;border:3px solid #35214a;border-radius:18px;overflow:hidden;margin:7vh 0;box-shadow:8px 8px 0 #35214a33;transition:.9s cubic-bezier(.2,1.3,.4,1);opacity:0;transform:translateY(70px) rotate(2deg)}
+.post:nth-of-type(even){transform:translateY(70px) rotate(-2deg)}
+.post.on{opacity:1;transform:none}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:6px 12px;font-weight:800;font-size:.9rem}
+.art{position:relative;cursor:pointer}
+.say{position:absolute;top:8px;max-width:58%;background:#fff;border:2px solid #35214a;border-radius:50%/42%;padding:10px 16px;font:700 1.1rem/1.15 Gaegu,cursive;animation:bob 3s ease-in-out infinite}
+.l{left:8px}.r{right:8px}
+.cap{padding:12px 16px 16px;text-align:left}
+button,a.song{display:inline-block;font:800 1rem Nunito,sans-serif;background:#d6336c;color:#fff;border:0;border-radius:40px;padding:11px 20px;cursor:pointer;text-decoration:none}
+.bar button{background:none;color:#d6336c;padding:4px;font-size:1.4rem}
+.ctl{position:fixed;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:5;display:flex;gap:8px}
+.ctl button{background:#35214a}
+.pop{position:fixed;z-index:6;font-size:2rem;pointer-events:none;animation:up 1.6s forwards}
+.b{animation:bob 2.4s ease-in-out infinite}.b2{animation-delay:-1.2s}
+.fall{animation:fall 7s linear infinite}
+.tw{animation:tw 1.4s infinite alternate}
+details{background:#fff;border:2px solid #35214a;border-radius:14px;padding:14px;margin:14px 0;text-align:left}
+summary{font-weight:800;cursor:pointer}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@keyframes fall{from{transform:translateY(-40px)}to{transform:translateY(360px) rotate(40deg)}}
+@keyframes tw{to{opacity:.25}}
+@keyframes up{to{transform:translateY(-180px) scale(1.8);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header>
+<svg viewBox="0 0 400 300" id="cover" role="img" aria-label="Anchal and Piyush"></svg>
+<h1>Bachaa &amp; Piyush</h1>
+<p class="f" style="font-size:1.5rem">Happy New Year 2027, Anchal. This is our story. Sit back, it’s a long and lovely one.</p>
+<p><button id="start">▶ Play our story</button></p>
+<p>Turn your volume up. You can also scroll on your own. Double-tap any picture to send love.</p>
+</header>
+<main id="m"></main>
+<div class="ctl"><button id="snd">♪ Music off</button><button id="auto">▶ Auto</button></div>
+<script>
+const $=i=>document.getElementById(i);
+const eyes={o:x=>`<ellipse cx="${x}" cy="3" rx="6" ry="8" fill="#3a1d2e"/><circle cx="${x+2}" cy="0" r="2.6" fill="#fff"/><circle cx="${x-2}" cy="7" r="1.2" fill="#fff"/>`,
+h:x=>`<path d="M${x-7} 5q7-9 14 0" fill="none" stroke="#3a1d2e" stroke-width="3" stroke-linecap="round"/>`,
+s:x=>`<ellipse cx="${x}" cy="5" rx="5" ry="6" fill="#3a1d2e"/><path d="M${x-8} ${x<0?-5:-11}L${x+8} ${x<0?-11:-5}" stroke="#3a1d2e" stroke-width="2"/><circle class="tw" cx="${x}" cy="17" r="3" fill="#6cc6ff"/>`};
+function who(x,y,g,e,c,k=1){return `<g transform="translate(${x} ${y}) scale(${k})"><g class="b ${g?'b2':''}">
+${g?'<path d="M-42 0C-48-58 48-58 42 0Q40 50 54 88Q0 104-54 88Q-40 50-42 0Z" fill="#43233a"/>':''}
+<path d="M-18 30Q0 40 18 30L${g?'46 150H-46':'40 150H-40'}Z" fill="${c}"/><rect x="-7" y="24" width="14" height="14" fill="#f3bd9d"/>
+<path d="M-34-6C-34-46 34-46 34-6Q32 22 0 35Q-32 22-34-6Z" fill="#ffd9c2"/>
+<path d="${g?'M-36 2C-42-52 42-52 36 2Q24-8 18-24Q8-4-6-2Q2-10 2-22Q-14-2-36 2Z':'M-37-2C-46-46-8-56 8-44C30-52 46-26 36 4Q30-16 22-18L24-4Q10-22 0-22L2-8Q-14-24-22-16Q-32-10-37-2Z'}" fill="${g?'#43233a':'#241a33'}"/>
+${eyes[e](-14)}${eyes[e](14)}
+<ellipse cx="-22" cy="16" rx="8" ry="4" fill="#ff6f91" opacity=".5"/><ellipse cx="22" cy="16" rx="8" ry="4" fill="#ff6f91" opacity=".5"/>
+<path d="${e=='s'?'M-6 24q6-6 12 0':'M-7 20q7 9 14 0'}" fill="none" stroke="#b03a5b" stroke-width="2.5" stroke-linecap="round"/>
+${g?'<circle cy="-12" r="2.5" fill="#d6204f"/><circle cx="-34" cy="16" r="4" fill="#ffc83d"/><circle cx="34" cy="16" r="4" fill="#ffc83d"/>':''}</g></g>`}
+const petals=Array.from({length:12},(_,i)=>`<g transform="translate(${i*37%390} 0)"><ellipse class="fall" style="animation-delay:${-i*.9}s" rx="5" ry="3" fill="#ff8fb3"/></g>`).join('');
+const house=n=>`<rect x="70" y="80" width="260" height="220" fill="#ffe8c4"/><path d="M50 85L200 25L350 85Z" fill="#c0566e"/><text x="200" y="74" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">${n}</text><g fill="#9fd8ff"><rect x="90" y="110" width="50" height="60"/><rect x="260" y="110" width="50" height="60"/></g>`;
+const bg={
+ipt:['#bfe6ff',house('IPT COMPUTER INSTITUTE')],
+clg:['#ffe0c7',house('MLK PG COLLEGE')],
+tmp:['#ffd08a','<path d="M120 300V150Q140 50 200 25Q260 50 280 150V300Z" fill="#e8663d"/><path d="M200 25V4l30 8-30 10" fill="#ffd166"/><circle class="tw" cx="200" cy="110" r="16" fill="#fff1a8"/>'],
+cake:['#6a4c9c','<g class="tw" fill="#ffe27a"><circle cx="50" cy="40" r="5"/><circle cx="150" cy="70" r="4"/><circle cx="260" cy="35" r="5"/><circle cx="350" cy="80" r="4"/></g>'],
+night:['#1f2a63','<circle cx="340" cy="55" r="30" fill="#fff4c9"/><g class="tw" fill="#fff"><circle cx="40" cy="60" r="2"/><circle cx="130" cy="30" r="2"/><circle cx="240" cy="90" r="2"/><circle cx="300" cy="150" r="2"/></g>'],
+study:['#d9d2f7','<rect x="130" y="40" width="140" height="110" fill="#1f2a63" stroke="#fff" stroke-width="8"/><circle cx="235" cy="70" r="14" fill="#fff4c9"/>'],
+trip:['#9be2ff','<circle cx="330" cy="55" r="30" fill="#ffd166"/><path d="M0 300L100 120L190 250L280 140L400 300Z" fill="#6c7fc4"/>'],
+love:['#ffc2d4','<path d="M200 190C90 120 140 30 200 85C260 30 310 120 200 190Z" fill="#ff7aa0" opacity=".6"/>']};
+const front={cake:'<rect x="145" y="240" width="110" height="60" rx="10" fill="#ff9ebb"/><path d="M145 255q14 18 28 0t27 0 27 0 28 0v-17H145Z" fill="#fff"/><path d="M200 240v-28" stroke="#ffd166" stroke-width="7"/><ellipse class="tw" cx="200" cy="200" rx="7" ry="12" fill="#ff8c1a"/>',
+study:'<rect y="262" width="400" height="38" fill="#a8744f"/><g fill="#d6336c"><rect x="285" y="246" width="70" height="16"/><rect x="292" y="232" width="60" height="14" fill="#169c8f"/></g><rect x="50" y="228" width="70" height="36" rx="4" fill="#ccd6f6"/>'};
+// art: mode 2 both, p him, a her
+const art=(s,m,e1,e2)=>`<svg viewBox="0 0 400 300"><rect width="400" height="300" fill="${bg[s][0]}"/>${bg[s][1]}${m==2?who(100,175,0,e1,'#3d6fd6')+who(300,180,1,e2,'#e64980'):m=='p'?who(200,170,0,e1,'#3d6fd6',1.55):who(200,170,1,e2,'#e64980',1.55)}${front[s]||''}${petals}</svg>`;
+// chapter: title, song, bg colour, panels [scene, mode, his eyes, her eyes, who speaks, line, caption]
+const C=[
+['The first class','Pehla Nasha','#ffe3ec',[
+['ipt',2,'o','o','l','Welcome to the O Level class!','IPT Computer Institute, Balrampur. A new batch, a normal day. Or so I thought.'],
+['ipt','a','o','o','r','Good morning, sir.','You walked in as a student of the O Level course. I was your instructor.'],
+['ipt','p','o','o','l','Focus, Piyush. Focus.','I had a class to teach. Somewhere in that classroom, our story had quietly begun.'],
+['ipt',2,'h','h','r','Sir, one more doubt…','Our first meeting. Neither of us knew how much it would matter.']]],
+['My senior','Tum Se Hi','#e3ecff',[
+['clg','p','o','o','l','BCA, here I come!','I joined BCA at MLK PG College, Balrampur.'],
+['clg','a','o','h','r','Now who is senior?','You were already there, pursuing BA in Education, one year ahead of me.'],
+['clg',2,'o','h','r','Call me senior.','The instructor became the junior. Life has a sense of humour.'],
+['love',2,'h','h','l','Ji, senior ji!','Then we connected, and one conversation kept leading to the next.']]],
+['Jharkhandi Temple','Tum Jo Aaye','#fff0d6',[
+['tmp',2,'o','o','r','Chalo, darshan karte hain.','We met at Jharkhandi Temple in Balrampur, for Bhagwan ka aashirwad.'],
+['tmp','a','h','h','r','🙏','You closed your eyes to pray.'],
+['tmp','p','h','h','l','Bas saath rehna.','My prayer is simple: keep her happy, and keep us together.'],
+['tmp',2,'h','h','l','Aashirwad mil gaya?','Some places become special because of who stood next to you there.']]],
+['The cake at IPT','Raabta','#f0e3ff',[
+['cake',2,'o','o','l','Cake time!','We met again at IPT, where it all started, to cut a birthday cake.'],
+['cake','a','h','h','r','Make a wish!','Candle light, and your smile.'],
+['cake','p','h','h','l','Already got mine.','I didn’t need to wish for much that day.'],
+['cake',2,'h','h','r','First bite is yours.','A small room, a small cake, a very big memory.']]],
+['Ballia and Lucknow','Khairiyat','#dfe6ff',[
+['night','a','o','s','r','I have to go to Ballia.','You moved to your Baba’s house to prepare for UPSC.'],
+['night','p','s','o','l','And I am in Lucknow.','I got a job at NIELIT Lucknow.'],
+['night',2,'s','s','l','Miss you, Bachaa.','Different cities, one moon. This is the hard chapter.'],
+['night',2,'h','h','r','Phone rakhu? …Nahi.','Long distance is not easy. We are still choosing each other.']]],
+['Late-night mehnat','Kar Har Maidaan Fateh','#e9e4ff',[
+['study','a','o','o','r','One more chapter.','UPSC is a long road. I am proud of you for walking it.'],
+['study','p','o','o','l','Me too. No giving up.','I am working towards a permanent and decent job.'],
+['study','a','o','s','r','What if I get tired?','Then rest. You are more than any result.'],
+['study','p','h','h','l','I am with you.','I may take time, but I will bring my best for both of us.']]],
+['The day we meet again','Tere Bina','#ffe3ec',[
+['love','p','h','o','l','I’m here.','A chapter we have not lived yet. This is how I imagine it.'],
+['love','a','o','s','r','You took so long!','Happy tears only.'],
+['love',2,'h','h','l','Worth the wait?','And then our families, and our wedding.'],
+['tmp',2,'h','h','r','Haan. Every second.','Back to Bhagwan, this time to say thank you.']]],
+['Our travels','Ilahi','#ddf6ff',[
+['trip',2,'o','o','l','Bags packed?','Mountains first, or beaches? You choose.'],
+['trip','a','o','h','r','Photo lo, photo!','I will take a hundred, and keep every blurry one.'],
+['trip','p','h','o','l','Bas, aise hi raho.','My favourite view will still be you.'],
+['trip',2,'h','h','r','Where next?','Anywhere, as long as it is together.']]]];
+const V=[
+['Class mein aayi ek nayi si baat,<br>padhate padhate dil de baitha saath.','क्लास में आई एक नई सी बात, पढ़ाते पढ़ाते दिल दे बैठा साथ।'],
+['Kal tak main sir tha, aaj junior bana,<br>teri har baat maanna achha laga.','कल तक मैं सर था, आज जूनियर बना, तेरी हर बात मानना अच्छा लगा।'],
+['Mandir ki ghanti, jude hue haath,<br>maanga bas itna, rahe tera saath.','मंदिर की घंटी, जुड़े हुए हाथ, माँगा बस इतना, रहे तेरा साथ।'],
+['Chhota sa cake aur mombatti ki roshni,<br>sabse meethi thi teri hansi.','छोटा सा केक और मोमबत्ती की रोशनी, सबसे मीठी थी तेरी हँसी।'],
+['Tu Ballia mein, main Lucknow mein sahi,<br>dil ki doori to bilkul nahi.','तू बलिया में, मैं लखनऊ में सही, दिल की दूरी तो बिल्कुल नहीं।'],
+['Tu padhti rehna, main mehnat karunga,<br>har mushkil mein saath chalunga.','तू पढ़ती रहना, मैं मेहनत करूँगा, हर मुश्किल में साथ चलूँगा।'],
+['Jis din milenge, thehar jaayega pal,<br>aaj ka intezaar, khushi banega kal.','जिस दिन मिलेंगे, ठहर जाएगा पल, आज का इंतज़ार, खुशी बनेगा कल।'],
+['Pahaad ho ya sagar, raasta ho naya,<br>haath tera thaam ke ghoomu duniya.','पहाड़ हो या सागर, रास्ता हो नया, हाथ तेरा थाम के घूमूँ दुनिया।']];
+let n=0,total=C.reduce((a,c)=>a+c[3].length,0);
+$('cover').innerHTML=art('love',2,'h','h').replace(/<\/?svg[^>]*>/g,'');
+$('m').innerHTML=C.map((c,i)=>`<section data-i="${i}" data-c="${c[2]}"><h2>${i+1}. ${c[0]}</h2>
+<p><a class="song" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(c[1]+' song')}">🎵 Our song here: ${c[1]}</a></p><div class="post cap" style="text-align:center"><p class="f" style="font-size:1.35rem">${V[i][0]}</p><button class="hear" data-v="${i}">🎙 Hear it from Piyush</button></div>
+${c[3].map(p=>`<div class="post"><div class="bar"><span>piyush.and.anchal</span><span>${++n} / ${total}</span></div><div class="art">${art(p[0],p[1],p[2],p[3])}<div class="say ${p[4]}">${p[5]}</div></div><div class="cap"><button aria-label="Like" class="like">♡</button><br>${p[6]}</div></div>`).join('')}</section>`).join('')+
+`<section data-c="#ffe9f0"><h2>Open when…</h2>
+${[['you miss me','Look at the moon. I am under the same one, missing you too.'],['studies feel heavy','Breathe, drink water, take a break. One bad day does not decide your future.'],['you doubt us','I am not here for a WhatsApp status. I am here for a life with you.'],['you need a smile','Remember, your instructor now takes orders from his senior.']].map(a=>`<details><summary>💌 Open when ${a[0]}</summary><p>${a[1]}</p></details>`).join('')}
+<h2>My promises</h2>${['I will be honest with you.','I will respect your dream as much as mine.','I will work hard for a secure life for us.','I will make time to listen, even on busy days.'].map(x=>`<div class="post cap">🤝 ${x}</div>`).join('')}
+<h2>A letter for you</h2><div class="post cap"><p>My Bachaa,</p><p>You are mine, and this relationship truly matters to me. I may take some time, but I want to deliver the best for us both.</p><p>So please don’t doubt. Just believe. Let’s reach our goals, meet soon, and then travel the world together.</p><p class="f">Happy New Year, meri Anchal.<br>Yours, Piyush Srivastava</p></div>
+<p><button id="yes">I believe in us ❤</button></p><p id="ans" class="f" style="font-size:1.6rem;margin:16px 0 30vh" aria-live="polite"></p></section>`;
+function pop(x,y,t='💗'){const e=document.createElement('div');e.className='pop';e.textContent=t;e.style.cssText=`left:${x-16}px;top:${y-20}px`;document.body.append(e);setTimeout(()=>e.remove(),1600)}
+const burst=()=>{for(let i=0;i<40;i++)setTimeout(()=>pop(Math.random()*innerWidth,innerHeight*(.3+Math.random()*.7),['💗','🎆','✨','🌸'][i%4]),i*90)};
+document.querySelectorAll('.art').forEach(a=>a.ondblclick=e=>pop(e.clientX,e.clientY));
+document.querySelectorAll('.like').forEach(b=>b.onclick=e=>{b.textContent='❤';pop(e.clientX,e.clientY)});
+$('yes').onclick=()=>{burst();$('ans').textContent='Then it’s a promise. See you soon, Bachaa.'};
+let ch=0;
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('on')),{threshold:.15});
+document.querySelectorAll('.post').forEach(p=>io.observe(p));
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){document.body.style.background=e.target.dataset.c;ch=+e.target.dataset.i||0}}),{rootMargin:'-50% 0px -50% 0px'});
+document.querySelectorAll('section').forEach(s=>io2.observe(s));
+document.querySelectorAll('.hear').forEach(b=>b.onclick=()=>{if(!window.speechSynthesis){b.textContent='Voice not available on this phone';return}play(false);music(false);speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(V[+b.dataset.v][1]);u.lang='hi-IN';u.rate=.85;u.pitch=.8;const m=speechSynthesis.getVoices().find(v=>v.lang.startsWith('hi')&&/hemant|madhur|male/i.test(v.name)&&!/female/i.test(v.name));if(m)u.voice=m;speechSynthesis.speak(u)});
+// original soft melody, changes with each chapter
+let ac,timer,k=0;
+function music(on){clearInterval(timer);timer=0;$('snd').textContent=on?'♪ Music on':'♪ Music off';if(!on)return;
+try{ac=ac||new AudioContext();ac.resume();timer=setInterval(()=>{const root=[0,5,2,7,-3,3,0,5][ch],notes=[0,4,7,12,11,7,4,7,-3,0,4,9,7,4,2,4];
+const o=ac.createOscillator(),v=ac.createGain(),t=ac.currentTime;o.type='triangle';o.frequency.value=329.6*2**((notes[k++%16]+root)/12);
+v.gain.setValueAtTime(.09,t);v.gain.exponentialRampToValueAtTime(.001,t+1.2);o.connect(v).connect(ac.destination);o.start(t);o.stop(t+1.25)},430)}catch(e){}}
+$('snd').onclick=()=>music(!timer);
+document.querySelectorAll('.song').forEach(a=>a.addEventListener('click',()=>music(false)));
+let run=false,pos=0,last=0;
+function step(t){if(!run)return;const end=document.documentElement.scrollHeight-innerHeight;pos+=Math.min(t-last,100)/1000*end/420;last=t;scrollTo(0,pos);pos<end?requestAnimationFrame(step):play(false)}
+function play(on){run=on;$('auto').textContent=on?'❚❚ Pause':'▶ Auto';if(on){pos=scrollY;last=performance.now();requestAnimationFrame(step)}}
+$('auto').onclick=()=>play(!run);
+$('start').onclick=()=>{music(true);play(true)};
+['wheel','touchstart'].forEach(v=>addEventListener(v,e=>{if(run&&!e.target.closest('.ctl,#start'))play(false)},{passive:true}));
+</script></body></html>
